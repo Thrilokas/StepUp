@@ -1,0 +1,90 @@
+StepUp - AI_LOG.txt
+===================
+Rule from the problem: keep a file AI_LOG.txt - what you asked the AI,
+and what you changed. Add a row every time you use AI.
+
+1. Asked AI to explain the StepUp PDF (Problem 26 of 30).
+   Changed: nothing in code. Understood the menu, billing formula,
+   test cases 1-4, checkpoints and marks.
+
+2. Asked AI to build the full StepUp code (all Units I-V).
+   Changed: created the whole project - Main, model classes
+   (Person, Customer, Regular, Member, Footwear, Order, OrderItem,
+   ItemStack, Billable), exceptions (FootwearNotFoundException,
+   InsufficientStockException). No code was copied blindly - every
+   file was checked against the problem statement.
+
+3. Asked AI to compile and test the 4 test cases.
+   Changed: fixed nothing in the logic - all 4 cases passed on the
+   first run. The code never used lists or maps - arrays only.
+
+4. Asked AI to add a PDF download option to View Bill.
+   Changed: Main.java - View Bill now asks "Download bill as PDF?
+   (Y/N):" and, on Y, writes SHO1-bill.pdf (a real 1-page PDF,
+   written by hand with only the Java standard library, no extra
+   library). Also made readLine/readInt return safely if input ends,
+   so the program never crashes. Re-tested: PDF opens (pdfinfo,
+   1 page) and shows SHO1, Running Shoes and Rs.6604.64; answering
+   N saves no file; all 4 test cases still pass.
+
+5. Asked AI to make the PDF bill tabular.
+   Changed: Main.java - billLines now prints a table (Item | Qty |
+   Price | Amount, totals under the Amount column) and the PDF font
+   changed from Helvetica to Courier, so the columns line up.
+   Re-tested: 2-item bill shows both rows aligned, totals correct
+   (Rs.4331.38); all 4 test cases still pass.
+
+6. Asked AI to save downloaded bills in a BILLS folder.
+   Changed: Main.java - downloadBillPdf now creates a BILLS folder
+   (if it does not exist) and saves BILLS/SHO1-bill.pdf there.
+   Re-tested: SHO1 and SHO2 both saved inside BILLS, none in the
+   main folder.
+
+7. Asked AI to make the PDF bill a professional tax invoice
+   (half A4, like the example photo) with company name, address
+   and everything.
+   Changed: Main.java - the PDF is now a TAX INVOICE on a half-A4
+   landscape page: Luffy Footwears logo (LF mark), JP Nagar,
+   Bangalore, +91 7398379277, sample GSTIN 29AAKFL4821P1Z5 and PAN
+   AAKFL4821P, customer + invoice box, bordered table with HSN
+   codes, Subtotal / Discount / GST / Grand Total, a round seal
+   and a digital signature. Row totals are rounded so the column
+   adds up to the grand total exactly. Re-tested: PDF renders
+   cleanly (checked the actual page image), totals correct
+   (Rs.4331.38), all 4 test cases still pass.
+
+8. Asked AI to put a default address for every customer.
+   Changed: Main.java - the Address line on the PDF bill now shows
+   the shop address (JP Nagar, Bangalore) for every customer,
+   instead of "-". Re-tested: Address shows on the bill.
+
+9. Asked AI to make a sales report PDF in the same design as
+   the bill.
+   Changed: Main.java - menu 4 now asks "Download sales report
+   as PDF? (Y/N):" and saves BILLS/Sales-Report-<date>.pdf in the
+   same half-A4 TAX INVOICE style: summary box, bordered sales
+   table (only products sold), Gross / Discount / GST / Net
+   Revenue, seal and digital signature. The PDF writing code was
+   moved into one writePdfFile method used by both the bill and
+   the report. Re-tested: report renders cleanly (checked the
+   actual page image), Net Revenue Rs.13151.60 matches the
+   on-screen report; the bill PDF and all 4 test cases still pass.
+
+10. Asked AI to show amounts in INR (Rs.), not dollars.
+    Changed: Main.java - the Rate / Total / Revenue columns in both
+    PDF tables now show "Rs. " in front of every amount (they
+    showed bare numbers before). Checked both PDFs: every amount
+    shows Rs., and there is no "$" anywhere in either PDF.
+
+--- Add your own rows below, in the same format ---
+Date | What you asked the AI | What you changed
+
+11. Asked AI why charts were not added to the sales report.
+   Changed: Main.java - the sales report PDF is now 2 pages.
+   Page 2 has a bar chart (Revenue by Product) and a pie chart
+   (Revenue Share, with a colour legend + %). The PDF writer was
+   changed to write any number of pages, so the bill stays 1 page
+   and the report is 2 pages, both half-A4 with page numbers.
+   Re-tested: report is 2 pages, charts render correctly (bar
+   lengths and pie shares match the numbers: Formal 48%,
+   Running 40%); the bill PDF and all 4 test cases still pass.
